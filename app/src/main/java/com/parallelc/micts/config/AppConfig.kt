@@ -1,5 +1,6 @@
 package com.parallelc.micts.config
 import com.parallelc.micts.R
+import android.os.Build
 import java.util.Locale
 
 enum class Language(val id: Int, val toLocale: () -> Locale) {
@@ -25,6 +26,10 @@ object AppConfig {
     const val KEY_TILE_DELAY = "tile_delay"
     const val KEY_VIBRATE = "vibrate"
     const val KEY_ASYNC_TRIGGER = "async_trigger"
+    const val KEY_GOOGLE_HANDOFF = "google_handoff"
+    const val KEY_GOOGLE_HANDOFF_DELAY = "google_handoff_delay"
+    const val DEFAULT_GOOGLE_HANDOFF_DELAY_MS = 200L
+    const val MAX_GOOGLE_HANDOFF_DELAY_MS = 5000L
 
     val DEFAULT_CONFIG = mapOf<String, Any>(
         KEY_LANGUAGE to Language.FollowSystem.ordinal,
@@ -32,5 +37,7 @@ object AppConfig {
         KEY_TILE_DELAY to 400L,
         KEY_VIBRATE to false,
         KEY_ASYNC_TRIGGER to false,
+        KEY_GOOGLE_HANDOFF to (Build.VERSION.SDK_INT >= 37),
+        KEY_GOOGLE_HANDOFF_DELAY to DEFAULT_GOOGLE_HANDOFF_DELAY_MS,
     )
 }

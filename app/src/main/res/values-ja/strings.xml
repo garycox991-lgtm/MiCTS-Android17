@@ -22,4 +22,8 @@
     <string name="about">アプリについて</string>
     <string name="language">言語</string>
     <string name="follow_system">システムに従う</string>
+    <string name="google_handoff">Google の起動を高速化</string>
+    <string name="google_handoff_description">かこって検索の前に Google を一時的に開きます。無効にすると起動速度を比較できます。</string>
+    <string name="google_handoff_delay">Google の準備待ち時間</string>
+    <string name="google_handoff_delay_description">Google を開いてから、かこって検索を実行するまでの待ち時間。範囲：0–5000 ms、初期値：200 ms。</string>
 </resources>

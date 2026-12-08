@@ -96,18 +96,34 @@ class ModuleMain : XposedModule() {
             "com.google.android.googlequicksearchbox" -> {
                 if (!prefs.getBoolean(KEY_DEVICE_SPOOF, DEFAULT_CONFIG[KEY_DEVICE_SPOOF] as Boolean)) return
                 val buildClass = param.classLoader.loadClass("android.os.Build")
-                val MANUFACTURER = buildClass.getDeclaredField("MANUFACTURER")
-                MANUFACTURER.isAccessible = true
-                MANUFACTURER.set(null, prefs.getString(KEY_SPOOF_MANUFACTURER, DEFAULT_CONFIG[KEY_SPOOF_MANUFACTURER] as String))
-                val BRAND = buildClass.getDeclaredField("BRAND")
-                BRAND.isAccessible = true
-                BRAND.set(null, prefs.getString(KEY_SPOOF_BRAND, DEFAULT_CONFIG[KEY_SPOOF_BRAND] as String))
-                val MODEL = buildClass.getDeclaredField("MODEL")
-                MODEL.isAccessible = true
-                MODEL.set(null, prefs.getString(KEY_SPOOF_MODEL, DEFAULT_CONFIG[KEY_SPOOF_MODEL] as String))
-                val DEVICE = buildClass.getDeclaredField("DEVICE")
-                DEVICE.isAccessible = true
-                DEVICE.set(null, prefs.getString(KEY_SPOOF_DEVICE, DEFAULT_CONFIG[KEY_SPOOF_DEVICE] as String))
+                runCatching {
+                    val value = requireNotNull(prefs.getString(KEY_SPOOF_MANUFACTURER, DEFAULT_CONFIG[KEY_SPOOF_MANUFACTURER] as String))
+                    BuildSpoof27.write(buildClass.getDeclaredField("MANUFACTURER"), value, moduleApplicationInfo)
+                    log(Log.INFO, "MiCTS", "v2.7 MANUFACTURER: verified read-back")
+                }.onFailure { e ->
+                    log(Log.ERROR, "MiCTS", "v2.7 MANUFACTURER: spoof failed", e)
+                }
+                runCatching {
+                    val value = requireNotNull(prefs.getString(KEY_SPOOF_BRAND, DEFAULT_CONFIG[KEY_SPOOF_BRAND] as String))
+                    BuildSpoof27.write(buildClass.getDeclaredField("BRAND"), value, moduleApplicationInfo)
+                    log(Log.INFO, "MiCTS", "v2.7 BRAND: verified read-back")
+                }.onFailure { e ->
+                    log(Log.ERROR, "MiCTS", "v2.7 BRAND: spoof failed", e)
+                }
+                runCatching {
+                    val value = requireNotNull(prefs.getString(KEY_SPOOF_MODEL, DEFAULT_CONFIG[KEY_SPOOF_MODEL] as String))
+                    BuildSpoof27.write(buildClass.getDeclaredField("MODEL"), value, moduleApplicationInfo)
+                    log(Log.INFO, "MiCTS", "v2.7 MODEL: verified read-back")
+                }.onFailure { e ->
+                    log(Log.ERROR, "MiCTS", "v2.7 MODEL: spoof failed", e)
+                }
+                runCatching {
+                    val value = requireNotNull(prefs.getString(KEY_SPOOF_DEVICE, DEFAULT_CONFIG[KEY_SPOOF_DEVICE] as String))
+                    BuildSpoof27.write(buildClass.getDeclaredField("DEVICE"), value, moduleApplicationInfo)
+                    log(Log.INFO, "MiCTS", "v2.7 DEVICE: verified read-back")
+                }.onFailure { e ->
+                    log(Log.ERROR, "MiCTS", "v2.7 DEVICE: spoof failed", e)
+                }
             }
             "com.android.systemui" -> {
                 if (Build.MANUFACTURER != "meizu") return

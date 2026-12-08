@@ -22,4 +22,8 @@
     <string name="about">Giới thiệu</string>
     <string name="language">Ngôn ngữ</string>
     <string name="follow_system">Theo hệ thống</string>
+    <string name="google_handoff">Tăng tốc khởi chạy Google</string>
+    <string name="google_handoff_description">Mở Google trong thời gian ngắn trước khi dùng Circle to Search. Tắt để so sánh tốc độ khởi chạy.</string>
+    <string name="google_handoff_delay">Thời gian chờ Google</string>
+    <string name="google_handoff_delay_description">Chờ sau khi mở Google, trước khi chạy Circle to Search. Phạm vi: 0–5000 ms; mặc định: 200 ms.</string>
 </resources>

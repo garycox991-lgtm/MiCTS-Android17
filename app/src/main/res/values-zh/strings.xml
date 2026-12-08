@@ -22,4 +22,8 @@
     <string name="about">关于</string>
     <string name="language">语言</string>
     <string name="follow_system">跟随系统</string>
+    <string name="google_handoff">Google 触发加速</string>
+    <string name="google_handoff_description">启动圈定即搜前短暂唤起 Google。可关闭以对比启动速度。</string>
+    <string name="google_handoff_delay">Google 预热等待时间</string>
+    <string name="google_handoff_delay_description">唤起 Google 后、触发圈定即搜前的等待时间。范围 0–5000 ms，默认 200 ms。</string>
 </resources>

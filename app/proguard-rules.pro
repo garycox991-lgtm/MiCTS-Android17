@@ -19,3 +19,13 @@
 
 -repackageclasses
 -allowaccessmodification
+# Preserve JNI symbol binding.
+-keep class com.parallelc.micts.BuildSpoof27 { *; }
+
+# Preserve API 101 entry callbacks used by the framework.
+-keep class com.parallelc.micts.ModuleMain {
+    public <init>();
+    public void onModuleLoaded(...);
+    public void onPackageReady(...);
+    public void onSystemServerStarting(...);
+}

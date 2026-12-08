@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
@@ -44,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -55,6 +57,7 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -69,6 +72,7 @@ import com.parallelc.micts.config.XposedConfig
 import com.parallelc.micts.ui.theme.MiCTSTheme
 import com.parallelc.micts.ui.viewmodel.SettingsViewModel
 import kotlin.system.exitProcess
+import kotlin.math.roundToLong
 
 class SettingsActivity : ComponentActivity() {
     private lateinit var viewModel: SettingsViewModel
@@ -262,6 +266,28 @@ fun SettingsPage(
             }
         )
 
+        if (BuildConfig.APP_NAME == "MiCTS") {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.google_handoff)) },
+                supportingContent = { Text(stringResource(R.string.google_handoff_description)) },
+                trailingContent = {
+                    Switch(
+                        checked = appConfig[AppConfig.KEY_GOOGLE_HANDOFF] as Boolean,
+                        onCheckedChange = {
+                            viewModel.updateAppConfig(AppConfig.KEY_GOOGLE_HANDOFF, it)
+                        }
+                    )
+                }
+            )
+            GoogleHandoffDelaySetting(
+                value = appConfig[AppConfig.KEY_GOOGLE_HANDOFF_DELAY] as Long,
+                enabled = appConfig[AppConfig.KEY_GOOGLE_HANDOFF] as Boolean,
+                onValueChange = {
+                    viewModel.updateAppConfig(AppConfig.KEY_GOOGLE_HANDOFF_DELAY, it)
+                }
+            )
+        }
+
         ListItem(
             headlineContent = {
                 Text(
@@ -387,6 +413,44 @@ fun SettingsPage(
             }
             Spacer(modifier = Modifier.height(8.dp))
         }
+    }
+}
+
+@Composable
+private fun GoogleHandoffDelaySetting(value: Long, enabled: Boolean, onValueChange: (Long) -> Unit) {
+    var text by remember(value) { mutableStateOf(value.toString()) }
+    val parsed = text.toLongOrNull()
+    val valid = parsed != null && parsed in 0L..AppConfig.MAX_GOOGLE_HANDOFF_DELAY_MS
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        OutlinedTextField(
+            value = text,
+            onValueChange = { input ->
+                text = input
+                val milliseconds = input.toLongOrNull()
+                if (milliseconds != null && milliseconds in 0L..AppConfig.MAX_GOOGLE_HANDOFF_DELAY_MS) {
+                    onValueChange(milliseconds)
+                }
+            },
+            label = { Text(stringResource(R.string.google_handoff_delay)) },
+            suffix = { Text("ms") },
+            supportingText = { Text(stringResource(R.string.google_handoff_delay_description)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            isError = !valid,
+            enabled = enabled,
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Slider(
+            value = value.coerceIn(0L, AppConfig.MAX_GOOGLE_HANDOFF_DELAY_MS).toFloat(),
+            onValueChange = {
+                val milliseconds = it.roundToLong()
+                text = milliseconds.toString()
+                onValueChange(milliseconds)
+            },
+            valueRange = 0f..AppConfig.MAX_GOOGLE_HANDOFF_DELAY_MS.toFloat(),
+            steps = 99,
+            enabled = enabled
+        )
     }
 }
 

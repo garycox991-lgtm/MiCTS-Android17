@@ -22,4 +22,8 @@
     <string name="about">Σχετικά</string>
     <string name="language">Γλώσσα</string>
     <string name="follow_system">Σύμφωνα με το σύστημα</string>
+    <string name="google_handoff">Επιτάχυνση εκκίνησης Google</string>
+    <string name="google_handoff_description">Ανοίγει σύντομα το Google πριν από το Circle to Search. Απενεργοποιήστε το για σύγκριση της ταχύτητας εκκίνησης.</string>
+    <string name="google_handoff_delay">Χρόνος αναμονής Google</string>
+    <string name="google_handoff_delay_description">Αναμονή μετά το άνοιγμα του Google και πριν από το Circle to Search. Εύρος: 0–5000 ms. Προεπιλογή: 200 ms.</string>
 </resources>

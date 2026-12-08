@@ -22,4 +22,8 @@
     <string name="about">關於</string>
     <string name="language">語言</string>
     <string name="follow_system">系統預設</string>
+    <string name="google_handoff">Google 啟動加速</string>
+    <string name="google_handoff_description">啟動畫圈搜尋前短暫開啟 Google。可關閉以比較啟動速度。</string>
+    <string name="google_handoff_delay">Google 預熱等待時間</string>
+    <string name="google_handoff_delay_description">開啟 Google 後、觸發畫圈搜尋前的等待時間。範圍 0–5000 ms，預設 200 ms。</string>
 </resources>

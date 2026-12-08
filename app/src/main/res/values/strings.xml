@@ -10,6 +10,8 @@
     <string name="tile_trigger_delay">Tile trigger delay</string>
     <string name="vibrate">Vibrate</string>
     <string name="async_trigger">Async trigger</string>
+    <string name="google_handoff">Google launch acceleration</string>
+    <string name="google_handoff_description">Briefly opens Google before Circle to Search. Turn off to compare launch speed.</string>
     <string name="module_settings">Module Settings</string>
     <string name="access_xposed_service_failed">Access xposed service failed</string>
     <string name="system_trigger_service">System trigger service</string>
@@ -35,4 +37,6 @@
     <string name="spanish" translatable="false">Español</string>
     <string name="turkish" translatable="false">Türkçe</string>
     <string name="vietnamese" translatable="false">Việt Nam</string>
+    <string name="google_handoff_delay">Google warm-up delay</string>
+    <string name="google_handoff_delay_description">Wait after opening Google, before Circle to Search. Range: 0–5000 ms; default: 200 ms.</string>
 </resources>

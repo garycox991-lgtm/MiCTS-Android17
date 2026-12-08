@@ -22,4 +22,8 @@
     <string name="about">Hakkında</string>
     <string name="language">Dil</string>
     <string name="follow_system">Sisteme uy</string>
+    <string name="google_handoff">Google başlatma hızlandırması</string>
+    <string name="google_handoff_description">Circle to Search öncesinde Google uygulamasını kısa süreliğine açar. Başlatma hızını karşılaştırmak için kapatın.</string>
+    <string name="google_handoff_delay">Google bekleme süresi</string>
+    <string name="google_handoff_delay_description">Google açıldıktan sonra Circle to Search öncesindeki bekleme. Aralık: 0–5000 ms; varsayılan: 200 ms.</string>
 </resources>

@@ -19,14 +19,27 @@ val commitCount = (repo?.commitCount("refs/remotes/origin/main") ?: 1)
 val latestTag = repo?.latestTag?.removePrefix("v") ?: "1.0"
 
 android {
+    ndkVersion = "28.2.13676358"
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
     namespace = "com.parallelc.micts"
     compileSdk = 36
 
     defaultConfig {
         minSdk = 28
         targetSdk = 36
-        versionCode = commitCount
-        versionName = latestTag
+        versionCode = 70
+        versionName = "2.7.3"
+
+        externalNativeBuild {
+            cmake {
+                arguments += "-DANDROID_STL=c++_static"
+            }
+        }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

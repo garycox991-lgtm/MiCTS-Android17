@@ -22,4 +22,8 @@
     <string name="about">حول</string>
     <string name="language">اللغة</string>
     <string name="follow_system">اتبع النظام</string>
+    <string name="google_handoff">تسريع تشغيل Google</string>
+    <string name="google_handoff_description">يفتح Google لفترة وجيزة قبل Circle to Search. أوقفه لمقارنة سرعة التشغيل.</string>
+    <string name="google_handoff_delay">مدة انتظار Google</string>
+    <string name="google_handoff_delay_description">الانتظار بعد فتح Google وقبل Circle to Search. النطاق: 0–5000 ms؛ الافتراضي: 200 ms.</string>
 </resources>

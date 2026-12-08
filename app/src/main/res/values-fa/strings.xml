@@ -22,4 +22,8 @@
     <string name="about">درباره</string>
     <string name="language">زبان</string>
     <string name="follow_system">پیروی از سیستم</string>
+    <string name="google_handoff">افزایش سرعت اجرای Google</string>
+    <string name="google_handoff_description">پیش از Circle to Search، برنامه Google را برای مدت کوتاهی باز می‌کند. برای مقایسه سرعت اجرا آن را خاموش کنید.</string>
+    <string name="google_handoff_delay">زمان انتظار Google</string>
+    <string name="google_handoff_delay_description">انتظار پس از باز شدن Google و پیش از Circle to Search. بازه: 0–5000 ms؛ پیش‌فرض: 200 ms.</string>
 </resources>

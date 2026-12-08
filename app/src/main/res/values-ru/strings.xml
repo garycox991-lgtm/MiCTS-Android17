@@ -22,4 +22,8 @@
     <string name="about">О приложении</string>
     <string name="language">Язык</string>
     <string name="follow_system">Как в системе</string>
+    <string name="google_handoff">Ускорение запуска Google</string>
+    <string name="google_handoff_description">Ненадолго открывает Google перед запуском Circle to Search. Отключите для сравнения скорости запуска.</string>
+    <string name="google_handoff_delay">Время ожидания Google</string>
+    <string name="google_handoff_delay_description">Ожидание после открытия Google перед Circle to Search. Диапазон: 0–5000 мс; по умолчанию: 200 мс.</string>
 </resources>

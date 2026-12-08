@@ -89,6 +89,14 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun updateAppConfig(key: String, value: Any) {
+        if (key == AppConfig.KEY_GOOGLE_HANDOFF_DELAY) {
+            require(value is Long && value in 0L..AppConfig.MAX_GOOGLE_HANDOFF_DELAY_MS)
+            _appConfig.value = _appConfig.value + (key to value)
+            // apply updates the preference in memory immediately and writes to disk asynchronously.
+            // Keep successive numeric edits ordered before the next trigger reads the value.
+            appConfigPref.edit().putLong(key, value).apply()
+            return
+        }
         if (key == AppConfig.KEY_LANGUAGE) {
             _locale.value = Language.entries[value as Int].toLocale()
         } else {

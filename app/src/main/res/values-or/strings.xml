@@ -22,4 +22,8 @@
     <string name="about">ବିଷୟରେ</string>
     <string name="language">ଭାଷା</string>
     <string name="follow_system">ସିଷ୍ଟମ୍ ଅନୁସାରେ</string>
+    <string name="google_handoff">Google ଶୀଘ୍ର ଆରମ୍ଭ</string>
+    <string name="google_handoff_description">Circle to Search ପୂର୍ବରୁ Google କୁ ଅଳ୍ପ ସମୟ ପାଇଁ ଖୋଲେ। ଆରମ୍ଭ ବେଗ ତୁଳନା କରିବାକୁ ଏହାକୁ ବନ୍ଦ କରନ୍ତୁ।</string>
+    <string name="google_handoff_delay">Google ଅପେକ୍ଷା ସମୟ</string>
+    <string name="google_handoff_delay_description">Google ଖୋଲିବା ପରେ ଏବଂ Circle to Search ପୂର୍ବରୁ ଅପେକ୍ଷା ସମୟ। ସୀମା: 0–5000 ms; ପୂର୍ବନିର୍ଦ୍ଧାରିତ: 200 ms।</string>
 </resources>

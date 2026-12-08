@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(micts_art27 LANGUAGES CXX)
+add_library(micts_art27 SHARED art27.cpp)
+target_compile_features(micts_art27 PRIVATE cxx_std_17)
+target_compile_options(micts_art27 PRIVATE -Wall -Wextra -Werror -fvisibility=hidden)
+target_link_options(micts_art27 PRIVATE "-Wl,-z,max-page-size=16384")

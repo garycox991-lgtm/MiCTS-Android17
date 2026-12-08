@@ -22,4 +22,8 @@
     <string name="about">Acerca de</string>
     <string name="language">Idioma</string>
     <string name="follow_system">Predeterminado del sistema</string>
+    <string name="google_handoff">Acelerar el inicio de Google</string>
+    <string name="google_handoff_description">Abre Google brevemente antes de Circle to Search. Desactívalo para comparar la velocidad de inicio.</string>
+    <string name="google_handoff_delay">Tiempo de espera de Google</string>
+    <string name="google_handoff_delay_description">Espera tras abrir Google y antes de Circle to Search. Intervalo: 0–5000 ms; predeterminado: 200 ms.</string>
 </resources>
